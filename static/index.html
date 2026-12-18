@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VocalBridge AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<div class="logo"><b>V</b>Vocal<span>Bridge</span> AI</div>
+<nav><a href="#live">Live</a><a href="#history">History</a><a href="#settings">Settings</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section id="v-live" class="view">
+<h2>Live</h2>
+<p class="sub">Face the camera and silently mouth a short sentence. When you stop, the AI reads your lips and speaks the result.</p>
+<div class="grid">
+<div class="card">
+<div class="vid"><video id="video" playsinline muted></video><canvas id="ov"></canvas></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="row"><button class="btn" id="start">Start camera</button><button class="btn ghost" id="stop" hidden>Stop</button></div>
+<p id="status" class="sub">Camera is off.</p>
+</div>
+<div>
+<div class="card"><div class="lab">Result</div><div id="result" class="big">–</div><div id="conf" class="sub"></div>
+<div class="stats"><div><b id="n1">0</b><small>phrases read</small></div><div><b id="n2">0</b><small>frames sent</small></div><div><b id="n3">–</b><small>last latency</small></div></div></div>
+<div class="card"><div class="lab">Mouth crop sent to AI</div><div id="crops" class="crops"></div></div>
+</div></div>
+</section>
+<section id="v-history" class="view"><h2>History</h2><div class="card"><table><thead><tr><th>Time</th><th>Text</th><th>Confidence</th></tr></thead><tbody id="ht"></tbody></table><p id="he" class="sub">Nothing read yet.</p><button class="btn ghost" id="clr">Clear</button></div></section>
+<section id="v-settings" class="view"><h2>Settings</h2><div class="card">
+<div class="set"><label>Language you mouth</label><select id="lang"><option value="auto">English or Hindi</option><option value="en">English</option><option value="hi">Hindi (Hinglish text)</option></select></div>
+<div class="set"><label>Voice language</label><select id="vlang"><option value="en-US">English (US)</option><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></div>
+<div class="set"><label>Voice speed <b id="rv"></b></label><input type="range" id="rate" min="0.6" max="1.4" step="0.05"></div>
+<div class="set"><label>Movement sensitivity <b id="sv"></b></label><input type="range" id="sens" min="1" max="10" step="1"></div>
+<div class="set"><label><input type="checkbox" id="speak"> Speak the result aloud</label></div>
+</div></section>
+<section id="v-about" class="view"><h2>About</h2><div class="card"><p>Face landmarks are tracked in your browser with MediaPipe to find your mouth and detect when it moves. The cropped mouth frames are sent to your own server, which asks Claude to read them. Nothing is simulated: if the AI cannot read the frames, you get an empty result.</p><p>Lip reading from video is hard and error-prone. Short, clear sentences with good light work best.</p></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
